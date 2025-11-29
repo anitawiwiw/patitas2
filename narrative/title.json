@@ -1,0 +1,51 @@
+{
+  "title_screen": {
+    "background": "assets/images/titulo.png",
+    "title": "Patitas Perdidas",
+    "subtitle": "Una historia de lealtad y recuerdos",
+    "buttons": {
+      "start": {
+        "text": "Comenzar Aventura",
+        "action": "start_game",
+        "position": {"x": "center", "y": 400},
+        "tooltip": "Embarcarse en la búsqueda de Clara"
+      },
+      "quit": {
+        "text": "Salir",
+        "action": "quit_game", 
+        "position": {"x": "center", "y": 470},
+        "tooltip": "Salir del juego"
+      }
+    }
+  },
+  "intro_narration": {
+    "lines": [
+      "Narrador: En cada rincón olvidado, una historia espera ser encontrada...",
+      "Narrador: Sigue el rastro de los recuerdos y descubre dónde te lleva el corazón."
+    ]
+  },
+  "title_style": {
+    "font": {
+      "title_size": 72,
+      "subtitle_size": 28,
+      "button_size": 32,
+      "color": {
+        "title": [60, 45, 30],
+        "subtitle": [100, 80, 60],
+        "button_text": [255, 255, 255],
+        "button_hover": [240, 230, 210]
+      }
+    },
+    "animation": {
+      "title_float": true,
+      "float_speed": 2.0,
+      "fade_in": true,
+      "fade_duration": 1.5
+    }
+  },
+  "music": {
+    "theme": "assets/audio/title_theme.wav",
+    "volume": 0.7,
+    "loop": true
+  }
+}

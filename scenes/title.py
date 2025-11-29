@@ -1,63 +1,76 @@
 import pygame
-from settings import WIDTH, HEIGHT, PALETTE
-from engine.scene_manager import Scene
-from engine.narrator import Narrator
-from engine.audio import Audio
+from settings import SCREEN_WIDTH, SCREEN_HEIGHT, PALETTE
 from engine.ui import Button
-from scenes.forest import ForestScene
-from game.state import GameState
 
-class TitleScene(Scene):
-    def __init__(self, manager):
-        super().__init__(manager)
-        self.font_big = pygame.font.SysFont("arial", 42)
-        self.font = pygame.font.SysFont("arial", 24)
-        self.narrator = Narrator(self.font)
-        self.audio = Audio()
-        self.buttons = []
-        self.state = GameState()
+class TitleScene:
+    def __init__(self, scene_manager, game_state):  # Recibir game_state
+        self.scene_manager = scene_manager
+        self.game_state = game_state  # Aunque no lo use, lo recibo para consistencia
+        
+        # Fuentes simples
+        self.font_title = pygame.font.Font(None, 72)
+        self.font_button = pygame.font.Font(None, 32)
+        
+        # Fondo
+        self.background = self.load_background()
+        
+        # Botones simples
+        self.setup_buttons()
 
-        # Fondo (opcional): si existe assets/images/title_bg.png lo usa
-        self.bg = None
+    def load_background(self):
+        """Carga el fondo de manera simple"""
         try:
-            img = pygame.image.load("assets/images/title_bg.png").convert()
-            self.bg = pygame.transform.smoothscale(img, (WIDTH, HEIGHT))
-        except Exception:
-            self.bg = None  # fallback: color plano en draw()
+            bg = pygame.image.load("assets/images/titulo.png").convert()
+            return pygame.transform.smoothscale(bg, (SCREEN_WIDTH, SCREEN_HEIGHT))
+        except:
+            bg = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+            bg.fill(PALETTE["background"])
+            return bg
 
-    def on_enter(self):
-        self.audio.play_ambience()
-        self.narrator.say("Narrador: Bienvenida a 'Pequeña Fortuna'.")
-        self.narrator.say("Narrador: Un paseo breve, decisiones suaves.")
+    def setup_buttons(self):
+        """Configura botones simples"""
+        w, h = 250, 50
+        x = SCREEN_WIDTH // 2 - w // 2
+        
+        self.start_button = Button((x, 400, w, h), "Comenzar", self.font_button, self.start_game)
+        self.quit_button = Button((x, 470, w, h), "Salir", self.font_button, self.quit_game)
 
-        btn_w, btn_h = 220, 48
-        start_btn = Button(
-            rect=(WIDTH // 2 - btn_w // 2, HEIGHT // 2, btn_w, btn_h),
-            text="Comenzar",
-            font=self.font,
-            on_click=lambda: self.manager.replace(ForestScene(self.manager, self.state, self.audio))
-        )
-        self.buttons = [start_btn]
+    def start_game(self):
+        self.scene_manager.switch_to("park")
+
+    def quit_game(self):
+        pygame.quit()
+        import sys
+        sys.exit()
+
+    def startup(self):
+        print("Pantalla de título lista")
+
+    def cleanup(self):
+        pass
 
     def handle_event(self, event):
-        for b in self.buttons:
-            b.handle_event(event, audio=self.audio)
+        self.start_button.handle_event(event)
+        self.quit_button.handle_event(event)
 
     def update(self, dt):
-        self.narrator.update(dt)
+        pass
 
-    def draw(self):
-        surf = self.manager.screen
-        if self.bg:
-            surf.blit(self.bg, (0, 0))
-        else:
-            surf.fill(PALETTE["bg"])
-
-        title = self.font_big.render("Pequeña Fortuna (demo)", True, PALETTE["ink"])
-        tr = title.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 80))
-        surf.blit(title, tr)
-
-        for b in self.buttons:
-            b.draw(surf)
-
-        self.narrator.draw(surf)
+    def draw(self, surf):
+        """Dibujo simple"""
+        # Fondo
+        surf.blit(self.background, (0, 0))
+        
+        # Título simple
+        title = self.font_title.render("Patitas Perdidas", True, (60, 55, 50))
+        title_rect = title.get_rect(center=(SCREEN_WIDTH//2, 200))
+        surf.blit(title, title_rect)
+        
+        # Subtítulo
+        subtitle = pygame.font.Font(None, 28).render("Una historia de lealtad", True, (180, 160, 140))
+        subtitle_rect = subtitle.get_rect(center=(SCREEN_WIDTH//2, 270))
+        surf.blit(subtitle, subtitle_rect)
+        
+        # Botones
+        self.start_button.draw(surf)
+        self.quit_button.draw(surf)

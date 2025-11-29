@@ -1,0 +1,49 @@
+{
+  "park_intro": {
+    "lines": [
+      "Narrador: Entre hojas secas y bancos rotos, Tobi husmea el aire. Algo familiar flota… un recuerdo suave como un lazo rosado.",
+      "Narrador: El parque del silencio guarda secretos entre sus rincones olvidados."
+    ]
+  },
+  "tobi_thoughts": {
+    "lines": [
+      "Tobi: ¿Dónde estás, Clara?… Hace tanto que no escucho tu voz."
+    ]
+  },
+  "meet_bruno": {
+    "lines": [
+      "Bruno: ¡Eh! Nadie pasa por mi parque sin pagar el peaje.",
+      "Bruno: Me quitaron mi hueso y no pienso moverme sin él.",
+      "Tobi: Puedo ayudarte a encontrarlo. A cambio, ¿me dejas buscar algo que perdí?",
+      "Bruno: Trato hecho, cachorrito."
+    ]
+  },
+  "find_bone": {
+    "lines": [
+      "Narrador: Un brillo entre las hojas... ¡es el hueso de Bruno!",
+      "Tobi: ¡Encontré el hueso! Ahora Bruno me dejará pasar."
+    ]
+  },
+  "give_bone": {
+    "lines": [
+      "Bruno: Vaya, tenés buena nariz. Pasá. Tal vez encuentres lo que buscás… aunque a veces, lo perdido no se deja encontrar."
+    ]
+  },
+  "find_handkerchief": {
+    "lines": [
+      "Narrador: Entre los restos de un columpio, un pañuelo rosado ondea. Huele a recuerdos.",
+      "Tobi: ¡El pañuelo de Clara! Su aroma me guiará al siguiente lugar..."
+    ]
+  },
+  "interactions": {
+    "examine_swing": "Narrador: El columpio donde Clara y Tobi jugaban... ahora está oxidado y solo.",
+    "examine_bushes": "Narrador: Entre las hojas muertas, algo brilla...",
+    "examine_bench": "Narrador: En este banco se sentaban a ver atardecer...",
+    "bone_found": "Narrador: ¡El hueso de Bruno! Está bastante mordido.",
+    "handkerchief_found": "Narrador: El pañuelo rosado de Clara. Conserva su dulce aroma."
+  },
+  "stats_effects": {
+    "help_bruno": "Narrador: Tu bondad ha abierto el camino.",
+    "explore_park": "Narrador: La curiosidad te ha llevado a descubrir secretos olvidados."
+  }
+}

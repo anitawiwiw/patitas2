@@ -1,0 +1,60 @@
+{
+  "road_intro": {
+    "lines": [
+      "Narrador: El viento sopla entre los árboles. Cada paso acerca a Tobi a su destino… o tal vez a otro comienzo.",
+      "Tobi: Puedo sentirlo… el olor del trigo, la voz de Clara… tan cerca."
+    ]
+  },
+  "storm_approaches": {
+    "lines": [
+      "Narrador: El cielo se oscurece amenazadoramente. Una tormenta se acerca.",
+      "Narrador: La lluvia cae con fuerza, borrando las huellas y haciendo el camino difícil."
+    ]
+  },
+  "final_decision": {
+    "prompt": "Narrador: La lluvia borra las huellas; Tobi debe decidir entre seguir olfateando o descansar.",
+    "continue": {
+      "choice": "Seguir a pesar de la tormenta",
+      "lines": [
+        "Narrador: A pesar del barro, Tobi sigue. La casa emerge entre la niebla.",
+        "Narrador: Una niña abre la puerta, con lágrimas en los ojos.",
+        "Clara: ¡Tobi! ¡Volviste!",
+        "Clara: Te busqué por todas partes…",
+        "Tobi: Al fin, hogar."
+      ]
+    },
+    "shelter": {
+      "choice": "Buscar refugio", 
+      "lines": [
+        "Narrador: Tobi se refugia bajo un viejo granero. La tormenta arrecia.",
+        "Narrador: Entre truenos, una linterna se acerca.",
+        "Don Ernesto: Pobre amigo… vení, ya pasó la lluvia.",
+        "Don Ernesto: Esta casa es solitaria... me harías compañía.",
+        "Tobi: No era el final que soñaba… pero al menos alguien me esperó."
+      ]
+    }
+  },
+  "endings": {
+    "clara": {
+      "title": "Reencuentro",
+      "description": "Narrador: Después de la tormenta, el amor encuentra su camino a casa.",
+      "scene": "Clara abrazando a Tobi, luz cálida, música suave"
+    },
+    "ernesto": {
+      "title": "Nuevo Hogar",
+      "description": "Narrador: A veces, los caminos inesperados nos llevan donde necesitamos estar.",
+      "scene": "Tobi durmiendo junto al fuego, anciano sonriendo"
+    }
+  },
+  "interactions": {
+    "examine_road": "Narrador: El camino de tierra se extiende hacia el campo... hacia Clara.",
+    "examine_trees": "Narrador: Los árboles mecen sus ramas con el viento que anuncia la tormenta.",
+    "examine_sign": "Narrador: Una señal desgastada... 'Ruta del Campo 4'. ¡Voy por buen camino!",
+    "examine_barn": "Narrador: Un viejo granero abandonado... podría refugiarme aquí de la lluvia."
+  },
+  "stats_influence": {
+    "high_determination": "Narrador: Tu determinación te impulsa a seguir adelante, sin importar los obstáculos.",
+    "high_kindness": "Narrador: Tu bondad ha abierto puertas donde solo había muros.",
+    "high_curiosity": "Narrador: Tu curiosidad te ha mostrado caminos que otros no ven."
+  }
+}

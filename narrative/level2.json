@@ -1,0 +1,39 @@
+{
+  "market_intro": {
+    "lines": [
+      "Narrador: Los olores del mercado llenan el aire. Pan fresco, frutas… y algo más: el perfume de Clara.",
+      "Narrador: Puestos coloridos y voces animadas crean un mundo bullicioso después del silencio del parque."
+    ]
+  },
+  "tobi_arrival": {
+    "lines": [
+      "Tobi: El aroma de Clara es más fuerte aquí... debe estar cerca."
+    ]
+  },
+  "meet_luna": {
+    "lines": [
+      "Luna: ¡Cuidado! No pises mi puesto, perro vagabundo.",
+      "Tobi: No busco problemas, solo un muñeco viejo… creo que era de mi humana.",
+      "Luna: Ese trapo lo tengo guardado, pero no pienso dártelo… salvo que me ayudes. Mi cachorro, Max, se perdió entre los puestos.",
+      "Luna: Max es tan pequeño... debe estar asustado."
+    ]
+  },
+  "find_max": {
+    "lines": [
+      "Tobi: ¡Ahí estás, pequeño! Tu mamá te está buscando.",
+      "Max: ¡Mamá! Tenía miedo, ese gato me asustó."
+    ]
+  },
+  "reunion": {
+    "lines": [
+      "Luna: Gracias, Tobi. Prometí no confiar en extraños, pero vos… vos olés a hogar. Tomá el muñeco.",
+      "Luna: El campo no es fácil de recorrer... ten cuidado en el camino."
+    ]
+  },
+  "find_doll_clue": {
+    "lines": [
+      "Narrador: Dentro del muñeco, una etiqueta: 'Clara R., Ruta del Campo 4'. El corazón de Tobi late más rápido.",
+      "Tobi: ¡El muñeco de Clara! Ahora sé a dónde dirigirme..."
+    ]
+  }
+}
