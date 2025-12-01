@@ -32,12 +32,9 @@ class Button:
 
         elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
             if self.pressed and self.rect.collidepoint(event.pos):
-                # Reproducir sonido si está disponible
+                # Reproducir sonido de clic si hay gestor de audio
                 if audio:
-                    try:
-                        audio.play_click()
-                    except:
-                        pass
+                    audio.play_sound("assets/audio/click.wav")  # Añade un sonido de clic
                 # Ejecutar acción del botón
                 if self.on_click:
                     self.on_click()

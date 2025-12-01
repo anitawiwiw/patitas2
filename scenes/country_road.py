@@ -6,9 +6,10 @@ from engine.narrator import Narrator
 from engine.ui import Button
 
 class CountryRoadScene:
-    def __init__(self, scene_manager, game_state):
+    def __init__(self, scene_manager, game_state, audio_manager):  # AÑADIDO audio_manager
         self.scene_manager = scene_manager
         self.game_state = game_state
+        self.audio_manager = audio_manager  # AÑADIDO: guardar referencia
         self.load_dialogs()
         
         # Fuentes
@@ -88,8 +89,8 @@ class CountryRoadScene:
         # Manejar clic en botones de decisión (SOLO si están visibles)
         if self.show_decision and not self.decision_made:
             for button in self.decision_buttons:
-                # Pasar None como audio ya que no tenemos sistema de audio
-                button.handle_event(event, audio=None)
+                # Pasar audio_manager para sonidos de clic
+                button.handle_event(event, audio=self.audio_manager)
 
         # EVENTOS TEMPORIZADOS
         if event.type == pygame.USEREVENT + 1 and not self.storm_active:
@@ -229,7 +230,7 @@ class CountryRoadScene:
             for button in self.decision_buttons:
                 # Crear evento de movimiento para el hover
                 motion_event = pygame.event.Event(pygame.MOUSEMOTION, {'pos': mouse_pos})
-                button.handle_event(motion_event, audio=None)
+                button.handle_event(motion_event, audio=self.audio_manager)
 
         # Cambiar de escena
         if self.level_complete:

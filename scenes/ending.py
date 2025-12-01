@@ -4,9 +4,10 @@ from settings import SCREEN_WIDTH, SCREEN_HEIGHT, PALETTE
 from engine.ui import Button
 
 class EndingScene:
-    def __init__(self, scene_manager, game_state):  # Recibir game_state
+    def __init__(self, scene_manager, game_state, audio_manager):  # AÑADIDO audio_manager
         self.scene_manager = scene_manager
-        self.game_state = game_state  # Usar la instancia compartida
+        self.game_state = game_state
+        self.audio_manager = audio_manager  # AÑADIDO: guardar referencia
         self.load_ending_data()
         
         # Fuentes
@@ -26,7 +27,6 @@ class EndingScene:
         self.ending_description = ""
         self.stats_summary = []
         self.determine_ending()
-
     def load_ending_data(self):
         """Carga los datos de finales"""
         try:
@@ -117,8 +117,9 @@ class EndingScene:
 
     def handle_event(self, event):
         """Maneja eventos del final"""
-        self.restart_button.handle_event(event)
-        self.quit_button.handle_event(event)
+        self.restart_button.handle_event(event, audio=self.audio_manager)
+        self.quit_button.handle_event(event, audio=self.audio_manager)
+
 
     def update(self, dt):
         """Actualiza la escena de final"""

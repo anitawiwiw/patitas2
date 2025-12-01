@@ -7,9 +7,10 @@ from engine.narrator import Narrator
 from engine.ui import DialogBox
 
 class MarketScene:
-    def __init__(self, scene_manager, game_state):
+    def __init__(self, scene_manager, game_state, audio_manager):  # AÑADIDO audio_manager
         self.scene_manager = scene_manager
         self.game_state = game_state
+        self.audio_manager = audio_manager  # AÑADIDO: guardar referencia
         self.load_dialogs()
         
         # Fuentes
@@ -61,6 +62,8 @@ class MarketScene:
         # Sistema de partículas
         self.particles = []
 
+    # ... EL RESTO DEL CÓDIGO PERMANECE IGUAL ...
+    # Solo cambia el constructor para recibir audio_manager
     def load_dialogs(self):
         """Carga los diálogos del nivel 2"""
         try:
