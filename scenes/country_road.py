@@ -75,22 +75,23 @@ class CountryRoadScene:
 
     def handle_event(self, event):
         """Maneja eventos del nivel"""
-        # Permitir avanzar diálogos con clic
+        # Primero manejar movimiento (siempre disponible)
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            if self.narrator.active:
-                self.narrator.clear()
-                return
-            
-            # Movimiento libre
             mouse_pos = pygame.mouse.get_pos()
             self.tobi.move_to(mouse_pos[0], mouse_pos[1])
             
-            # Manejar clic en botones de decisión
-            if self.show_decision and not self.decision_made:
-                for button in self.decision_buttons:
-                    button.handle_event(event)
+            # Si hay narrador activo, clic avanza diálogo
+            if self.narrator.active:
+                self.narrator.clear()
+                return
+        
+        # Manejar clic en botones de decisión (SOLO si están visibles)
+        if self.show_decision and not self.decision_made:
+            for button in self.decision_buttons:
+                # Pasar None como audio ya que no tenemos sistema de audio
+                button.handle_event(event, audio=None)
 
-        # EVENTOS TEMPORIZADOS - CON CONTROL PARA EVITAR REPETICIÓN
+        # EVENTOS TEMPORIZADOS
         if event.type == pygame.USEREVENT + 1 and not self.storm_active:
             self.storm_active = True
             pygame.time.set_timer(pygame.USEREVENT + 1, 0)  # Limpiar inmediatamente
@@ -144,27 +145,35 @@ class CountryRoadScene:
             "shelter" in self.dialogs["final_decision"]):
             shelter_text = self.dialogs["final_decision"]["shelter"]["choice"]
         
+        # Crear botones - usar lambda para evitar llamada inmediata
         continue_button = Button(
             (center_x, 400, button_width, button_height),
             continue_text,
             self.font,
-            self.choose_continue
+            lambda: self.choose_continue(),  # Lambda para evitar llamada inmediata
+            "Encontrar a Clara sin importar los obstáculos"
         )
         
         shelter_button = Button(
             (center_x, 470, button_width, button_height),
             shelter_text,
             self.font,
-            self.choose_shelter
+            lambda: self.choose_shelter(),  # Lambda para evitar llamada inmediata
+            "Buscar seguridad y un nuevo comienzo"
         )
         
         self.decision_buttons = [continue_button, shelter_button]
+        print("Botones de decisión creados y visibles")
 
     def choose_continue(self):
         """Elección: Seguir a pesar de la tormenta"""
+        print("Elegido: Seguir a pesar de la tormenta")
         self.decision_made = True
         self.show_decision = False
         self.ending_type = "clara"
+        
+        # Limpiar botones
+        self.decision_buttons = []
         
         # Mostrar secuencia del final desde JSON
         if ("final_decision" in self.dialogs and 
@@ -185,9 +194,13 @@ class CountryRoadScene:
 
     def choose_shelter(self):
         """Elección: Buscar refugio"""
+        print("Elegido: Buscar refugio")
         self.decision_made = True
         self.show_decision = False
         self.ending_type = "ernesto"
+        
+        # Limpiar botones
+        self.decision_buttons = []
         
         # Mostrar secuencia del final desde JSON
         if ("final_decision" in self.dialogs and 
@@ -210,12 +223,13 @@ class CountryRoadScene:
         self.narrator.update(dt)
         self.tobi.update(dt)
         
-        # Actualizar botones para hover
-        if self.show_decision:
+        # Actualizar botones para hover (solo si están visibles)
+        if self.show_decision and not self.decision_made:
             mouse_pos = pygame.mouse.get_pos()
             for button in self.decision_buttons:
+                # Crear evento de movimiento para el hover
                 motion_event = pygame.event.Event(pygame.MOUSEMOTION, {'pos': mouse_pos})
-                button.handle_event(motion_event)
+                button.handle_event(motion_event, audio=None)
 
         # Cambiar de escena
         if self.level_complete:
@@ -240,8 +254,8 @@ class CountryRoadScene:
         # Narrador
         self.narrator.draw(surf)
         
-        # Botones de decisión
-        if self.show_decision:
+        # Botones de decisión (solo si están visibles y no se ha tomado decisión)
+        if self.show_decision and not self.decision_made:
             for button in self.decision_buttons:
                 button.draw(surf)
         
